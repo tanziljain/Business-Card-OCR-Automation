@@ -1,0 +1,16 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "account_page_title": "My Account · Vendor Intake",
+    "account_title": "My Account",
+    "account_label_name": "Full name",
+    "account_placeholder_name": "Your name",
+    "account_label_email": "Email",
+    "account_placeholder_email": "name@company.com",
+    "account_label_department": "Department",
+    "account_placeholder_department": "e.g. Procurement",
+    "account_label_phone": "Phone (optional)",
+    "account_placeholder_phone": "+91 98765 43210",
+    "account_button_save": "Save changes",
+    "account_button_backup": "Backup data",
+    "account_button_restore": "Restore data"
+}

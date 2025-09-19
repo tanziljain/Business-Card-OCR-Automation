@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vendor Intake · Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="static/css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+                    <img src="static/images/mahle_logo.jpg" alt="MAHLE Logo" height="30" class="d-inline-block align-top me-2"><span data-translate="app_title">MAHLE Vendor Portal</span>
+
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">Upload Card</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="vendors.html">All Vendors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analytics.html">Analytics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">Settings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="help.html">Help</a>
+            </li>
+            <li class="nav-item">
+              <button id="themeToggle" class="btn btn-link nav-link" type="button">
+                <i class="fas fa-moon"></i> <span data-dark-text="Dark" data-light-text="Light">Dark</span>
+              </button>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user me-1"></i><span id="userName">My Account</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="account.html">Profile</a></li>
+                <li><a class="dropdown-item" href="contact.html">Contact Support</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero/Home -->
+      <section class="hero section">
+        <div class="container max-w-3xl">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <h1 class="display-5 fw-bold mb-3">Onboard suppliers in India from visiting cards</h1>
+              <p class="lead mb-4">AI OCR extracts key fields (GSTIN, PAN, email, phone, address). Save and export to Excel — built for MAHLE India workflows.</p>
+              <div class="d-flex gap-2">
+                <a href="login.html" class="btn btn-gradient btn-lg">Get started</a>
+                <a href="help.html" class="btn btn-soft-primary btn-lg">Learn more</a>
+              </div>
+              <div class="mt-4 text-muted">No install. Works in your browser.</div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card shadow-sm shadow-hover fade-in">
+                <div class="card-body p-4">
+                  <h2 class="h6 text-uppercase text-muted mb-3">Quick demo</h2>
+                  <ol class="mb-0">
+                    <li>Sign up and choose your department</li>
+                    <li>Upload a visiting card photo</li>
+                    <li>Edit details and save</li>
+                    <li>Export all vendors to Excel</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container max-w-3xl">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h3 class="card-title h5">Smart OCR</h3>
+                  <p class="mb-0 muted">Extracts name, phone, email, website and address from visiting cards.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h3 class="card-title h5">Excel export</h3>
+                  <p class="mb-0 muted">One-click export of all saved vendors to Excel.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h3 class="card-title h5">Department routing</h3>
+                  <p class="mb-0 muted">Organize data by department to streamline follow-ups.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+          </main>
+
+      <!-- Footer -->
+      <footer class="footer mt-auto py-3 bg-light">
+      <div class="container text-center">
+        <span class="text-muted">© 2024 MAHLE Company Branch - India. All rights reserved.</span>
+      </div>
+    </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script type="module">
+      import { initNavbar } from './static/js/app.js';
+      initNavbar();
+    </script>
+  </body>
+  </html>
+
+

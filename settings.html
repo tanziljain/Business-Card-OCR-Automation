@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="settings_page_title">Settings - MAHLE Vendor Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <img src="static/images/mahle_logo.jpg" alt="MAHLE Logo" height="30" class="d-inline-block align-top me-2"><span data-translate="app_title">MAHLE Vendor Portal</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html" data-translate="nav_home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html" data-translate="nav_upload_card">Upload Card</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vendors.html" data-translate="nav_all_vendors">All Vendors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="analytics.html" data-translate="nav_analytics">Analytics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="settings.html" data-translate="nav_settings">Settings</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html" data-translate="nav_help">Help</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item me-2">
+                            <button class="btn theme-toggle" id="themeToggle" type="button">
+                                <i class="fas fa-moon"></i><span class="d-none d-sm-inline" data-translate="nav_dark" data-dark-text="Dark" data-light-text="Light">Dark</span>
+                            </button>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i><span id="userName" data-translate="nav_my_account">My Account</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="account.html" data-translate="nav_profile">Profile</a></li>
+                                <li><a class="dropdown-item" href="contact.html" data-translate="nav_contact_support">Contact Support</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logout()" data-translate="nav_logout">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1">
+            <div class="container py-4">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h1 class="h2 mb-3" data-translate="settings">
+                            <i class="fas fa-cog me-2 text-primary"></i>Settings
+                        </h1>
+                        <p class="text-muted" data-translate="customize_experience">Customize your experience and preferences</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- General Settings -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0" data-translate="settings_general_title">
+                                    <i class="fas fa-sliders-h me-2"></i>General Settings
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="theme">Theme</label>
+                                    <select class="form-select" id="themeSelect">
+                                        <option value="light" data-translate="light">Light</option>
+                                        <option value="dark" data-translate="dark">Dark</option>
+                                        <option value="auto" data-translate="auto_system">Auto (System)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="language">Language</label>
+                                    <select class="form-select" id="languageSelect">
+                                        <option value="en" data-translate="english">English</option>
+                                        <option value="hi" data-translate="hindi">Hindi</option>
+                                        <option value="gu" data-translate="gujarati">Gujarati</option>
+                                        <option value="mr" data-translate="marathi">Marathi</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="timezone">Time Zone</label>
+                                    <select class="form-select" id="timezoneSelect">
+                                        <option value="Asia/Kolkata" data-translate="settings_timezone_ist">India Standard Time (IST)</option>
+                                        <option value="UTC" data-translate="settings_timezone_utc">UTC</option>
+                                        <option value="Asia/Dubai" data-translate="settings_timezone_gst">Gulf Standard Time (GST)</option>
+                                    </select>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="notificationsToggle">
+                                    <label class="form-check-label" for="notificationsToggle" data-translate="enable_notifications">
+                                        Enable Notifications
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OCR Settings -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-eye me-2"></i><span data-translate="settings_ocr_title">OCR Settings</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_ocr_quality">OCR Quality</label>
+                                    <select class="form-select" id="ocrQualitySelect">
+                                        <option value="fast" data-translate="settings_ocr_quality_fast">Fast (Lower accuracy)</option>
+                                        <option value="balanced" selected data-translate="settings_ocr_quality_balanced">Balanced</option>
+                                        <option value="high" data-translate="settings_ocr_quality_high">High (Better accuracy)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_ocr_autorotate">Auto-rotate Images</label>
+                                    <select class="form-select" id="autoRotateSelect">
+                                        <option value="true" selected data-translate="yes">Yes</option>
+                                        <option value="false" data-translate="no">No</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_ocr_preprocessing">Image Preprocessing</label>
+                                    <select class="form-select" id="preprocessingSelect">
+                                        <option value="basic" data-translate="settings_ocr_preprocessing_basic">Basic</option>
+                                        <option value="enhanced" selected data-translate="settings_ocr_preprocessing_enhanced">Enhanced</option>
+                                        <option value="aggressive" data-translate="settings_ocr_preprocessing_aggressive">Aggressive</option>
+                                    </select>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="cloudFallbackToggle" checked>
+                                    <label class="form-check-label" for="cloudFallbackToggle" data-translate="settings_ocr_cloud_fallback">
+                                        Use Cloud OCR Fallback
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Settings -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-file-export me-2"></i><span data-translate="settings_export_title">Export Settings</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_export_format">Default Export Format</label>
+                                    <select class="form-select" id="exportFormatSelect">
+                                        <option value="xlsx" selected data-translate="settings_export_format_excel">Excel (.xlsx)</option>
+                                        <option value="csv" data-translate="settings_export_format_csv">CSV (.csv)</option>
+                                        <option value="pdf" data-translate="settings_export_format_pdf">PDF (.pdf)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_export_date_format">Date Format</label>
+                                    <select class="form-select" id="dateFormatSelect">
+                                        <option value="DD/MM/YYYY" selected>DD/MM/YYYY</option>
+                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_export_include_fields">Include Fields</label>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeName" checked>
+                                                <label class="form-check-label" for="includeName" data-translate="field_name">Name</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeCompany" checked>
+                                                <label class="form-check-label" for="includeCompany" data-translate="field_company">Company</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeEmail" checked>
+                                                <label class="form-check-label" for="includeEmail" data-translate="field_email">Email</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includePhone" checked>
+                                                <label class="form-check-label" for="includePhone" data-translate="field_phone">Phone</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeGSTIN" checked>
+                                                <label class="form-check-label" for="includeGSTIN" data-translate="field_gstin">GSTIN</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeDepartment" checked>
+                                                <label class="form-check-label" for="includeDepartment" data-translate="field_department">Department</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Settings -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-tools me-2"></i><span data-translate="settings_advanced_title">Advanced Settings</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_advanced_autosave">Auto-save Interval (seconds)</label>
+                                    <input type="number" class="form-control" id="autoSaveInterval" value="30" min="10" max="300">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_advanced_max_image_size">Maximum Image Size (MB)</label>
+                                    <input type="number" class="form-control" id="maxImageSize" value="10" min="1" max="50">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="settings_advanced_search_history">Search History Limit</label>
+                                    <input type="number" class="form-control" id="searchHistoryLimit" value="50" min="10" max="200">
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="debugModeToggle">
+                                    <label class="form-check-label" for="debugModeToggle" data-translate="settings_advanced_debug_mode">
+                                        Enable Debug Mode
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="keyboardShortcutsToggle" checked>
+                                    <label class="form-check-label" for="keyboardShortcutsToggle" data-translate="settings_advanced_keyboard_shortcuts">
+                                        Enable Keyboard Shortcuts
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyboard Shortcuts -->
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-keyboard me-2"></i><span data-translate="settings_shortcuts_title">Keyboard Shortcuts</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 data-translate="settings_shortcuts_navigation">Navigation</h6>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>H</kbd></span>
+                                            <span data-translate="settings_shortcuts_nav_home">Go to Home</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>U</kbd></span>
+                                            <span data-translate="settings_shortcuts_nav_upload">Upload Card</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>V</kbd></span>
+                                            <span data-translate="settings_shortcuts_nav_vendors">View Vendors</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>A</kbd></span>
+                                            <span data-translate="settings_shortcuts_nav_analytics">Analytics</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 data-translate="settings_shortcuts_actions">Actions</h6>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>S</kbd></span>
+                                            <span data-translate="settings_shortcuts_action_save">Save</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>E</kbd></span>
+                                            <span data-translate="settings_shortcuts_action_export">Export</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>F</kbd></span>
+                                            <span data-translate="settings_shortcuts_action_search">Search</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span><kbd>Ctrl</kbd> + <kbd>D</kbd></span>
+                                            <span data-translate="settings_shortcuts_action_theme">Toggle Theme</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-primary" onclick="saveSettings()" data-translate="save_settings">
+                                        <i class="fas fa-save me-2"></i>Save Settings
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetSettings()" data-translate="reset_to_default">
+                                        <i class="fas fa-undo me-2"></i>Reset to Default
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info" onclick="exportSettings()" data-translate="export_settings">
+                                        <i class="fas fa-download me-2"></i>Export Settings
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success" onclick="importSettings()" data-translate="import_settings">
+                                        <i class="fas fa-upload me-2"></i>Import Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer mt-auto py-3 bg-light">
+            <div class="container text-center">
+                <span class="text-muted" data-translate="footer_text">© 2024 MAHLE Company Branch - India. All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { initNavbar, initAuthCheck, setTheme, setLanguage, getSettings } from './static/js/app.js';
+
+        // Settings specific JavaScript
+        function initSettings() {
+            loadSettings();
+            setupEventListeners();
+        }
+
+        function loadSettings() {
+            const settings = getSettings();
+            
+            // General Settings
+            document.getElementById('themeSelect').value = settings.theme || 'light';
+            document.getElementById('languageSelect').value = settings.language || 'en';
+            document.getElementById('timezoneSelect').value = settings.timezone || 'Asia/Kolkata';
+            document.getElementById('notificationsToggle').checked = settings.notifications !== false;
+            
+            // OCR Settings
+            document.getElementById('ocrQualitySelect').value = settings.ocrQuality || 'balanced';
+            document.getElementById('autoRotateSelect').value = settings.autoRotate !== false ? 'true' : 'false';
+            document.getElementById('preprocessingSelect').value = settings.preprocessing || 'enhanced';
+            document.getElementById('cloudFallbackToggle').checked = settings.cloudFallback !== false;
+            
+            // Export Settings
+            document.getElementById('exportFormatSelect').value = settings.exportFormat || 'xlsx';
+            document.getElementById('dateFormatSelect').value = settings.dateFormat || 'DD/MM/YYYY';
+            document.getElementById('includeName').checked = settings.includeFields?.name !== false;
+            document.getElementById('includeCompany').checked = settings.includeFields?.company !== false;
+            document.getElementById('includeEmail').checked = settings.includeFields?.email !== false;
+            document.getElementById('includePhone').checked = settings.includeFields?.phone !== false;
+            document.getElementById('includeGSTIN').checked = settings.includeFields?.gstin !== false;
+            document.getElementById('includeDepartment').checked = settings.includeFields?.department !== false;
+            
+            // Advanced Settings
+            document.getElementById('autoSaveInterval').value = settings.autoSaveInterval || 30;
+            document.getElementById('maxImageSize').value = settings.maxImageSize || 10;
+            document.getElementById('searchHistoryLimit').value = settings.searchHistoryLimit || 50;
+            document.getElementById('debugModeToggle').checked = settings.debugMode === true;
+            document.getElementById('keyboardShortcutsToggle').checked = settings.keyboardShortcuts !== false;
+        }
+
+        function setupEventListeners() {
+            // Theme change
+            document.getElementById('themeSelect').addEventListener('change', function() {
+                setTheme(this.value);
+            });
+
+            document.getElementById('languageSelect').addEventListener('change', function() {
+                setLanguage(this.value);
+            });
+        }
+
+        function saveSettings() {
+            const settings = {
+                theme: document.getElementById('themeSelect').value,
+                language: document.getElementById('languageSelect').value,
+                timezone: document.getElementById('timezoneSelect').value,
+                notifications: document.getElementById('notificationsToggle').checked,
+                ocrQuality: document.getElementById('ocrQualitySelect').value,
+                autoRotate: document.getElementById('autoRotateSelect').value === 'true',
+                preprocessing: document.getElementById('preprocessingSelect').value,
+                cloudFallback: document.getElementById('cloudFallbackToggle').checked,
+                exportFormat: document.getElementById('exportFormatSelect').value,
+                dateFormat: document.getElementById('dateFormatSelect').value,
+                includeFields: {
+                    name: document.getElementById('includeName').checked,
+                    company: document.getElementById('includeCompany').checked,
+                    email: document.getElementById('includeEmail').checked,
+                    phone: document.getElementById('includePhone').checked,
+                    gstin: document.getElementById('includeGSTIN').checked,
+                    department: document.getElementById('includeDepartment').checked
+                },
+                autoSaveInterval: parseInt(document.getElementById('autoSaveInterval').value),
+                maxImageSize: parseInt(document.getElementById('maxImageSize').value),
+                searchHistoryLimit: parseInt(document.getElementById('searchHistoryLimit').value),
+                debugMode: document.getElementById('debugModeToggle').checked,
+                keyboardShortcuts: document.getElementById('keyboardShortcutsToggle').checked
+            };
+
+            localStorage.setItem('vi_settings', JSON.stringify(settings));
+            // also update individual keys for immediate effect
+            localStorage.setItem('vi_theme', settings.theme);
+            localStorage.setItem('vi_language', settings.language);
+            
+            // Show success message
+            const toast = document.createElement('div');
+            toast.className = 'alert alert-success position-fixed';
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+            toast.innerHTML = '<i class="fas fa-check me-2"></i>Settings saved successfully!';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function resetSettings() {
+            if (confirm(document.querySelector('[data-translate="confirm_reset"]').textContent || 'Are you sure you want to reset all settings to default?')) {
+                localStorage.removeItem('vi_settings');
+                loadSettings();
+                
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-info position-fixed';
+                toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+                toast.innerHTML = '<i class="fas fa-info me-2"></i>Settings reset to default!';
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+        }
+
+        function exportSettings() {
+            const settings = localStorage.getItem('vi_settings');
+            if (settings) {
+                const blob = new Blob([settings], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mahle-settings.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function importSettings() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const settings = JSON.parse(e.target.result);
+                            localStorage.setItem('vi_settings', JSON.stringify(settings));
+                            loadSettings();
+                            
+                            const toast = document.createElement('div');
+                            toast.className = 'alert alert-success position-fixed';
+                            toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+                            toast.innerHTML = '<i class="fas fa-check me-2"></i>Settings imported successfully!';
+                            document.body.appendChild(toast);
+                            
+                            setTimeout(() => {
+                                toast.remove();
+                            }, 3000);
+                        } catch (error) {
+                            alert('Invalid settings file. Please check the file format.');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+
+        // Initialize settings when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initAuthCheck();
+            initNavbar();
+            initSettings();
+        });
+    </script>
+</body>
+</html>

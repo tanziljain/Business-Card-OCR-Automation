@@ -1,0 +1,22 @@
+{
+    "app_title": "माहले वेंडर पोर्टल",
+    "departments_page_title": "विभाग का चयन करें · विक्रेता का सेवन",
+    "departments_title": "अपना विभाग चुनें",
+    "departments_subtitle": "यह हमें कार्ड रूट करने और सही ढंग से निर्यात करने में मदद करता है।",
+    "departments_form_department_label": "विभाग",
+    "departments_form_select_option": "-चयन विभाग-",
+    "departments_form_procurement_option": "खरीद",
+    "departments_form_rd_option": "आरएंडडी",
+    "departments_form_quality_option": "गुणवत्ता",
+    "departments_form_production_option": "उत्पादन",
+    "departments_form_maintenance_option": "रखरखाव",
+    "departments_form_logistics_option": "रसद",
+    "departments_form_finance_option": "वित्त",
+    "departments_form_hr_option": "मानव संसाधन",
+    "departments_form_it_option": "यह",
+    "departments_form_legal_option": "कानूनी",
+    "departments_form_notes_label": "नोट (वैकल्पिक)",
+    "departments_form_notes_placeholder": "आपकी टीम के लिए कोई विशिष्ट निर्देश",
+    "departments_form_continue_button": "जारी रखना",
+    "departments_form_logout_button": "लॉग आउट"
+}

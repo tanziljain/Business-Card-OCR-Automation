@@ -1,0 +1,13 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "help_page_title": "Help · Vendor Intake",
+    "help_title": "How it works",
+    "help_step_1": "Sign up and choose your department",
+    "help_step_2": "Upload a visiting card image (JPG/PNG)",
+    "help_step_3": "We extract name, company, phone, email, website and address",
+    "help_step_4": "Edit details, save, and export all to Excel",
+    "help_tips_title": "Tips for best results",
+    "help_tip_1": "Use a clear, well-lit photo with text in focus",
+    "help_tip_2": "Cropping extra background improves accuracy",
+    "help_tip_3": "Review and correct extracted data before saving"
+}

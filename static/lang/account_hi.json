@@ -1,0 +1,16 @@
+{
+    "app_title": "माहले वेंडर पोर्टल",
+    "account_page_title": "मेरा खाता · विक्रेता का सेवन",
+    "account_title": "मेरा खाता",
+    "account_label_name": "पूरा नाम",
+    "account_placeholder_name": "आपका नाम",
+    "account_label_email": "ईमेल",
+    "account_placeholder_email": "name@company.com",
+    "account_label_department": "विभाग",
+    "account_placeholder_department": "उदा। खरीद",
+    "account_label_phone": "दूरवाणी वैकल्पिक)",
+    "account_placeholder_phone": "+91 98765 43210",
+    "account_button_save": "परिवर्तनों को सुरक्षित करें",
+    "account_button_backup": "बैकअप डेटा",
+    "account_button_restore": "डेटा पुनर्स्थापित करें"
+}

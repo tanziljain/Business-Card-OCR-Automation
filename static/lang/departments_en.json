@@ -1,0 +1,22 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "departments_page_title": "Select department · Vendor Intake",
+    "departments_title": "Choose your department",
+    "departments_subtitle": "This helps us route cards and exports correctly.",
+    "departments_form_department_label": "Department",
+    "departments_form_select_option": "-- Select department --",
+    "departments_form_procurement_option": "Procurement",
+    "departments_form_rd_option": "R&D",
+    "departments_form_quality_option": "Quality",
+    "departments_form_production_option": "Production",
+    "departments_form_maintenance_option": "Maintenance",
+    "departments_form_logistics_option": "Logistics",
+    "departments_form_finance_option": "Finance",
+    "departments_form_hr_option": "HR",
+    "departments_form_it_option": "IT",
+    "departments_form_legal_option": "Legal",
+    "departments_form_notes_label": "Notes (optional)",
+    "departments_form_notes_placeholder": "Any specific instructions for your team",
+    "departments_form_continue_button": "Continue",
+    "departments_form_logout_button": "Log out"
+}

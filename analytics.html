@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="analytics_page_title">Analytics Dashboard - MAHLE Vendor Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <img src="static/images/mahle_logo.jpg" alt="MAHLE Logo" height="30" class="d-inline-block align-top me-2"><span data-translate="app_title">MAHLE Vendor Portal</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html" data-translate="nav_home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html" data-translate="nav_upload_card">Upload Card</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vendors.html" data-translate="nav_all_vendors">All Vendors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="analytics.html" data-translate="nav_analytics">Analytics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html" data-translate="nav_settings">Settings</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html" data-translate="nav_help">Help</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item me-2">
+                            <button class="btn theme-toggle" id="themeToggle" type="button">
+                                <i class="fas fa-moon"></i><span class="d-none d-sm-inline" data-translate="nav_dark" data-dark-text="Dark" data-light-text="Light">Dark</span>
+                            </button>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i><span id="userName" data-translate="nav_my_account">My Account</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="account.html" data-translate="nav_profile">Profile</a></li>
+                                <li><a class="dropdown-item" href="contact.html" data-translate="nav_contact_support">Contact Support</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logout()" data-translate="nav_logout">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1">
+            <div class="container py-4">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h1 class="h2 mb-3">
+                            <i class="fas fa-chart-line me-2 text-primary"></i><span data-translate="analytics_title">Analytics Dashboard</span>
+                        </h1>
+                        <p class="text-muted" data-translate="analytics_subtitle">Comprehensive insights into your vendor database</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                                <h3 class="card-title" id="totalVendors">0</h3>
+                                <p class="card-text text-muted" data-translate="analytics_total_vendors">Total Vendors</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-building fa-2x text-success mb-2"></i>
+                                <h3 class="card-title" id="totalCompanies">0</h3>
+                                <p class="card-text text-muted" data-translate="analytics_unique_companies">Unique Companies</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marker-alt fa-2x text-warning mb-2"></i>
+                                <h3 class="card-title" id="totalCities">0</h3>
+                                <p class="card-text text-muted" data-translate="analytics_cities_covered">Cities Covered</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-calendar fa-2x text-info mb-2"></i>
+                                <h3 class="card-title" id="thisMonth">0</h3>
+                                <p class="card-text text-muted" data-translate="analytics_added_this_month">Added This Month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-chart-bar me-2"></i><span data-translate="analytics_vendors_by_department">Vendors by Department</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="departmentChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-chart-pie me-2"></i><span data-translate="analytics_status_distribution">Status Distribution</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="statusChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More Charts -->
+                <div class="row mb-4">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-chart-line me-2"></i><span data-translate="analytics_monthly_growth">Monthly Growth</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="growthChart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-globe me-2"></i><span data-translate="analytics_top_cities">Top Cities</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="citiesChart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Tables -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-table me-2"></i><span data-translate="analytics_recent_activity">Recent Activity</span>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="activityTable">
+                                        <thead>
+                                            <tr>
+                                                <th data-translate="analytics_table_date">Date</th>
+                                                <th data-translate="analytics_table_action">Action</th>
+                                                <th data-translate="analytics_table_vendor">Vendor</th>
+                                                <th data-translate="analytics_table_company">Company</th>
+                                                <th data-translate="analytics_table_department">Department</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activityTableBody">
+                                            <!-- Activity data will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer mt-auto py-3 bg-light">
+            <div class="container text-center">
+                <span class="text-muted" data-translate="footer_text"> 2024 MAHLE Company Branch - India. All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { initNavbar, initAuthCheck, getAuthToken } from './static/js/app.js';
+
+        let charts = {};
+
+        function getLocalCards() {
+            try { return JSON.parse(localStorage.getItem('vi_cards') || '[]'); } catch { return []; }
+        }
+
+        function buildLocalAnalytics() {
+            const vendors = getLocalCards();
+            const now = new Date();
+
+            const stats = {
+                total_vendors: vendors.length,
+                unique_companies: new Set(vendors.map(v => v.company).filter(Boolean)).size,
+                total_cities: new Set(vendors.map(v => (v.address || '').split(',').slice(-1)[0]?.trim()).filter(Boolean)).size,
+                added_this_month: vendors.filter(v => {
+                    if (!v.timestamp) return false;
+                    const d = new Date(v.timestamp);
+                    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+                }).length
+            };
+
+            const deptMap = new Map();
+            vendors.forEach(v => { if (v.department) deptMap.set(v.department, (deptMap.get(v.department) || 0) + 1); });
+            const department_chart = {
+                labels: Array.from(deptMap.keys()),
+                data: Array.from(deptMap.values())
+            };
+
+            const statusMap = new Map();
+            vendors.forEach(v => { if (v.status) statusMap.set(v.status, (statusMap.get(v.status) || 0) + 1); });
+            const status_chart = {
+                labels: Array.from(statusMap.keys()),
+                data: Array.from(statusMap.values())
+            };
+
+            const monthlyMap = new Map();
+            vendors.forEach(v => {
+                if (v.timestamp) {
+                    const ym = new Date(v.timestamp).toISOString().slice(0,7);
+                    monthlyMap.set(ym, (monthlyMap.get(ym) || 0) + 1);
+                }
+            });
+            const growthLabels = Array.from(monthlyMap.keys()).sort();
+            const growth_chart = {
+                labels: growthLabels,
+                data: growthLabels.map(k => monthlyMap.get(k))
+            };
+
+            const cityMap = new Map();
+            vendors.forEach(v => {
+                if (v.address) {
+                    const city = v.address.split(',').slice(-1)[0]?.trim();
+                    if (city) cityMap.set(city, (cityMap.get(city) || 0) + 1);
+                }
+            });
+            const citiesSorted = Array.from(cityMap.entries()).sort((a,b) => b[1] - a[1]).slice(0,8);
+            const cities_chart = {
+                labels: citiesSorted.map(c => c[0]),
+                data: citiesSorted.map(c => c[1])
+            };
+            const recent = vendors
+                .filter(v => v.timestamp)
+                .sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0,10)
+                .map(v => ({
+                    date: new Date(v.timestamp).toISOString().slice(0,10),
+                    action: 'Added',
+                    vendor: v.full_name,
+                    company: v.company,
+                    department: v.department
+                }));
+
+            return { stats, department_chart, status_chart, growth_chart, cities_chart, recent_activity: recent };
+        }
+
+        async function fetchAnalyticsData() {
+            const token = getAuthToken();
+            const apiUrl = (window?.location ? (await import('./static/js/app.js')) : null);
+            // Build API URL using helper to ensure correct origin and avoid redirects
+            const url = (apiUrl && apiUrl.getApiUrl) ? apiUrl.getApiUrl('/api/analytics/') : '/api/analytics/';
+            
+            console.log('Fetching analytics data from:', url);
+            
+            if (!token) {
+                console.warn('No auth token. Falling back to local analytics.');
+                return buildLocalAnalytics();
+            }
+
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Analytics API response status:', response.status);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error(`Analytics API error ${response.status}:`, errorText);
+                    return buildLocalAnalytics();
+                }
+
+                const data = await response.json();
+                console.log('Analytics data received:', data);
+                
+                // If backend has no cities/growth data (e.g., addresses missing in DB),
+                // enrich with locally computed analytics so charts don't appear empty
+                try {
+                    const local = buildLocalAnalytics();
+                    if (!data?.cities_chart || !Array.isArray(data.cities_chart.labels) || data.cities_chart.labels.length === 0) {
+                        if (local?.cities_chart?.labels?.length) {
+                            console.warn('Enriching cities_chart from local data');
+                            data.cities_chart = local.cities_chart;
+                        }
+                    }
+                    if (!data?.growth_chart || !Array.isArray(data.growth_chart.labels) || data.growth_chart.labels.length === 0) {
+                        if (local?.growth_chart?.labels?.length) {
+                            console.warn('Enriching growth_chart from local data');
+                            data.growth_chart = local.growth_chart;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Local analytics enrichment failed:', e);
+                }
+                
+                // Log chart data for debugging
+                if (data.growth_chart) {
+                    console.log('Growth chart data:', {
+                        labels: data.growth_chart.labels,
+                        data: data.growth_chart.data
+                    });
+                }
+                
+                if (data.cities_chart) {
+                    console.log('Cities chart data:', {
+                        labels: data.cities_chart.labels,
+                        data: data.cities_chart.data
+                    });
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('Error fetching analytics data:', error);
+                return buildLocalAnalytics();
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalVendors').textContent = stats.total_vendors;
+            document.getElementById('totalCompanies').textContent = stats.unique_companies;
+            document.getElementById('totalCities').textContent = stats.total_cities;
+            document.getElementById('thisMonth').textContent = stats.added_this_month;
+        }
+
+        function createCharts(data) {
+            console.log('Creating charts with data:', data);
+            
+            // Destroy existing charts if they exist
+            Object.values(charts).forEach(chart => {
+                try {
+                    if (chart && typeof chart.destroy === 'function') {
+                        chart.destroy();
+                    }
+                } catch (e) {
+                    console.warn('Error destroying chart:', e);
+                }
+            });
+            charts = {};
+
+            // Helper function to create a chart with error handling
+            function createChart(elementId, config) {
+                try {
+                    const ctx = document.getElementById(elementId);
+                    if (!ctx) {
+                        console.error(`Element with ID ${elementId} not found`);
+                        return null;
+                    }
+                    return new Chart(ctx.getContext('2d'), config);
+                } catch (error) {
+                    console.error(`Error creating chart ${elementId}:`, error);
+                    return null;
+                }
+            }
+
+            // Department Chart
+            if (data.department_chart) {
+                charts.department = createChart('departmentChart', {
+                    type: 'bar',
+                    data: {
+                        labels: data.department_chart.labels || [],
+                        datasets: [{
+                            label: 'Vendors',
+                            data: data.department_chart.data || [],
+                            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { 
+                            y: { 
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Status Chart
+            if (data.status_chart) {
+                charts.status = createChart('statusChart', {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.status_chart.labels || [],
+                        datasets: [{
+                            data: data.status_chart.data || [],
+                            backgroundColor: [
+                                'rgba(75, 192, 192, 0.8)',
+                                'rgba(255, 206, 86, 0.8)',
+                                'rgba(255, 99, 132, 0.8)',
+                                'rgba(54, 162, 235, 0.8)',
+                                'rgba(153, 102, 255, 0.8)'
+                            ]
+                        }]
+                    },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Growth Chart
+            if (data.growth_chart) {
+                const growthLabels = Array.isArray(data.growth_chart.labels) ? data.growth_chart.labels : [];
+                const growthData = Array.isArray(data.growth_chart.data) ? data.growth_chart.data : [];
+                
+                console.log('Initializing growth chart with:', { labels: growthLabels, data: growthData });
+                
+                charts.growth = createChart('growthChart', {
+                    type: 'line',
+                    data: {
+                        labels: growthLabels,
+                        datasets: [{
+                            label: 'Vendors Added',
+                            data: growthData,
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { 
+                            y: { 
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Month'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Cities Chart
+            if (data.cities_chart) {
+                const cityLabels = Array.isArray(data.cities_chart.labels) ? data.cities_chart.labels : [];
+                const cityData = Array.isArray(data.cities_chart.data) ? data.cities_chart.data : [];
+                
+                console.log('Initializing cities chart with:', { labels: cityLabels, data: cityData });
+                
+                charts.cities = createChart('citiesChart', {
+                    type: 'bar',
+                    data: {
+                        labels: cityLabels,
+                        datasets: [{
+                            label: 'Vendors',
+                            data: cityData,
+                            backgroundColor: 'rgba(255, 159, 64, 0.8)',
+                            borderColor: 'rgba(255, 159, 64, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { 
+                            x: { 
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function loadActivityData(activity) {
+            const tbody = document.getElementById('activityTableBody');
+            tbody.innerHTML = '';
+
+            if (!activity || activity.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">No recent activity.</td></tr>';
+                return;
+            }
+
+            activity.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.date}</td>
+                    <td><span class="badge bg-success">${item.action}</span></td>
+                    <td>${item.vendor || 'N/A'}</td>
+                    <td>${item.company || 'N/A'}</td>
+                    <td>${item.department || 'N/A'}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function initAnalytics() {
+            const analyticsData = await fetchAnalyticsData();
+            if (!analyticsData) return;
+            updateStats(analyticsData.stats);
+            createCharts(analyticsData);
+            loadActivityData(analyticsData.recent_activity);
+        }
+
+        // Wait for the DOM to be fully loaded and then initialize everything
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Initialize authentication and navbar
+                await initAuthCheck();
+                initNavbar();
+                
+                // Initialize analytics with a small delay to ensure all elements are ready
+                setTimeout(() => {
+                    initAnalytics().catch(error => {
+                        console.error('Error initializing analytics:', error);
+                    });
+                }, 100);
+                
+                // Add resize event listener to handle chart resizing
+                window.addEventListener('resize', () => {
+                    if (Object.keys(charts).length > 0) {
+                        // Re-fetch and redraw charts on window resize
+                        initAnalytics().catch(console.error);
+                    }
+                });
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

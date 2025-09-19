@@ -1,0 +1,20 @@
+{
+    "app_title": "माहले वेंडर पोर्टल",
+    "analytics_page_title": "विश्लेषणे डॅशबोर्ड - महल विक्रेता व्यवस्थापन",
+    "analytics_title": "विश्लेषणे डॅशबोर्ड",
+    "analytics_subtitle": "आपल्या विक्रेता डेटाबेसमध्ये विस्तृत अंतर्दृष्टी",
+    "analytics_total_vendors": "एकूण विक्रेते",
+    "analytics_unique_companies": "अद्वितीय कंपन्या",
+    "analytics_cities_covered": "शहरे कव्हर केली",
+    "analytics_added_this_month": "या महिन्यात जोडले",
+    "analytics_vendors_by_department": "विभागाद्वारे विक्रेते",
+    "analytics_status_distribution": "स्थिती वितरण",
+    "analytics_monthly_growth": "मासिक वाढ",
+    "analytics_top_cities": "शीर्ष शहरे",
+    "analytics_recent_activity": "अलीकडील क्रियाकलाप",
+    "analytics_table_date": "तारीख",
+    "analytics_table_action": "क्रिया",
+    "analytics_table_vendor": "विक्रेता",
+    "analytics_table_company": "कंपनी",
+    "analytics_table_department": "विभाग"
+}

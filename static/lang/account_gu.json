@@ -1,0 +1,16 @@
+{
+    "app_title": "માહલે વેન્ડર પોર્ટલ",
+    "account_page_title": "મારું એકાઉન્ટ · વિક્રેતાનું સેવન",
+    "account_title": "મારું ખાતું",
+    "account_label_name": "પૂરું નામ",
+    "account_placeholder_name": "તમારું નામ",
+    "account_label_email": "ઇમેઇલ",
+    "account_placeholder_email": "name@company.com",
+    "account_label_department": "વિભાગ",
+    "account_placeholder_department": "દા.ત. પ્રાપ્તિ",
+    "account_label_phone": "ફોન (વૈકલ્પિક)",
+    "account_placeholder_phone": "+91 98765 43210",
+    "account_button_save": "ફેરફારો સાચવો",
+    "account_button_backup": "બેકઅપ ડેટા",
+    "account_button_restore": "ડેટા ફરીથી સ્થાપિત કરો"
+}

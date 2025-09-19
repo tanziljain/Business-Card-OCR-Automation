@@ -1,0 +1,22 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "signup_page_title": "Sign up · Vendor Intake",
+    "signup_create_account_title": "Create your account",
+    "signup_prompt": "Set up your login to access vendor onboarding.",
+    "signup_fullname_label": "Full name",
+    "signup_fullname_placeholder": "Your name",
+    "signup_email_label": "Company email",
+    "signup_email_placeholder": "name@company.com",
+    "signup_password_label": "Password",
+    "signup_password_placeholder": "Create a password",
+    "signup_password_rule_length": "At least 12 characters",
+    "signup_password_rule_uppercase": "1 uppercase (A-Z)",
+    "signup_password_rule_lowercase": "1 lowercase (a-z)",
+    "signup_password_rule_number": "1 number (0-9)",
+    "signup_password_rule_symbol": "1 symbol (!@#$%^&*)",
+    "signup_confirm_password_label": "Confirm password",
+    "signup_confirm_password_placeholder": "Confirm password",
+    "signup_create_account_button": "Create account",
+    "signup_already_have_account": "Already have an account?",
+    "signup_signin_link": "Sign in"
+}

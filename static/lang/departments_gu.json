@@ -1,0 +1,22 @@
+{
+    "app_title": "માહલે વેન્ડર પોર્ટલ",
+    "departments_page_title": "વિભાગ · વિક્રેતાનું સેવન પસંદ કરો",
+    "departments_title": "તમારો વિભાગ પસંદ કરો",
+    "departments_subtitle": "આ અમને રૂટ કાર્ડ્સ અને નિકાસને યોગ્ય રીતે મદદ કરે છે.",
+    "departments_form_department_label": "વિભાગ",
+    "departments_form_select_option": "-વિભાગ પસંદ કરો-",
+    "departments_form_procurement_option": "પ્રાપ્તિ",
+    "departments_form_rd_option": "આર એન્ડ ડી",
+    "departments_form_quality_option": "ગુણવત્તા",
+    "departments_form_production_option": "ઉત્પાદન",
+    "departments_form_maintenance_option": "જાળવણી",
+    "departments_form_logistics_option": "તર્કશાસ્ત્ર",
+    "departments_form_finance_option": "નાણાં",
+    "departments_form_hr_option": "HR",
+    "departments_form_it_option": "તે",
+    "departments_form_legal_option": "કાયદેસર",
+    "departments_form_notes_label": "નોંધો (વૈકલ્પિક)",
+    "departments_form_notes_placeholder": "તમારી ટીમ માટે કોઈપણ વિશિષ્ટ સૂચનાઓ",
+    "departments_form_continue_button": "ચાલુ રાખવું",
+    "departments_form_logout_button": "લ log ગ આઉટ"
+}

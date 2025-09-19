@@ -1,0 +1,22 @@
+{
+    "app_title": "माहले वेंडर पोर्टल",
+    "signup_page_title": "साइन अप करा · विक्रेता सेवन",
+    "signup_create_account_title": "आपले खाते तयार करा",
+    "signup_prompt": "विक्रेता ऑनबोर्डिंगमध्ये प्रवेश करण्यासाठी आपले लॉगिन सेट अप करा.",
+    "signup_fullname_label": "पूर्ण नाव",
+    "signup_fullname_placeholder": "तुझे नाव",
+    "signup_email_label": "कंपनी ईमेल",
+    "signup_email_placeholder": "नाव@company.com",
+    "signup_password_label": "संकेतशब्द",
+    "signup_password_placeholder": "संकेतशब्द तयार करा",
+    "signup_password_rule_length": "कमीतकमी 12 वर्ण",
+    "signup_password_rule_uppercase": "1 अपरकेस (ए-झेड)",
+    "signup_password_rule_lowercase": "1 लोअरकेस (ए-झेड)",
+    "signup_password_rule_number": "1 क्रमांक (0-9)",
+    "signup_password_rule_symbol": "1 प्रतीक (!@#$%^&*)",
+    "signup_confirm_password_label": "संकेतशब्दाची पुष्टी करा",
+    "signup_confirm_password_placeholder": "संकेतशब्दाची पुष्टी करा",
+    "signup_create_account_button": "खाते तयार करा",
+    "signup_already_have_account": "आधीच खाते आहे?",
+    "signup_signin_link": "साइन इन करा"
+}

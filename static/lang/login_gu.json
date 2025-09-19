@@ -1,0 +1,16 @@
+{
+    "app_title": "માહલે વેન્ડર પોર્ટલ",
+    "login_page_title": "સાઇન ઇન · વિક્રેતા સેવન",
+    "login_welcome_back": "સ્વાગત છે",
+    "login_prompt": "તમારા ડિપાર્ટમેન્ટ વર્કસ્પેસ પર ચાલુ રાખવા માટે સાઇન ઇન કરો.",
+    "login_email_label": "ઇમેઇલ",
+    "login_email_placeholder": "name@company.com",
+    "login_password_label": "પાસશ",
+    "login_password_placeholder": "તમારો પાસવર્ડ",
+    "login_password_hint": "સાઇનઅપ દરમિયાન સેટ કરેલા પાસવર્ડ નિયમોનો ઉપયોગ કરો.",
+    "login_remember_me": "મને યાદ રાખો",
+    "login_forgot_password": "પાસવર્ડ ભૂલી ગયા છો?",
+    "login_signin_button": "સાઇન -ઇન કરવું",
+    "login_new_here": "અહીં નવું?",
+    "login_create_account": "એક એકાઉન્ટ બનાવો"
+}

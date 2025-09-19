@@ -1,0 +1,20 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "analytics_page_title": "Analytics Dashboard - MAHLE Vendor Management",
+    "analytics_title": "Analytics Dashboard",
+    "analytics_subtitle": "Comprehensive insights into your vendor database",
+    "analytics_total_vendors": "Total Vendors",
+    "analytics_unique_companies": "Unique Companies",
+    "analytics_cities_covered": "Cities Covered",
+    "analytics_added_this_month": "Added This Month",
+    "analytics_vendors_by_department": "Vendors by Department",
+    "analytics_status_distribution": "Status Distribution",
+    "analytics_monthly_growth": "Monthly Growth",
+    "analytics_top_cities": "Top Cities",
+    "analytics_recent_activity": "Recent Activity",
+    "analytics_table_date": "Date",
+    "analytics_table_action": "Action",
+    "analytics_table_vendor": "Vendor",
+    "analytics_table_company": "Company",
+    "analytics_table_department": "Department"
+}

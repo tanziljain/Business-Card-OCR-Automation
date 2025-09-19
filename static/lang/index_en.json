@@ -1,0 +1,21 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "index_page_title": "Vendor Intake · Home",
+    "app_title_portal": "MAHLE Vendor Portal",
+    "index_hero_title": "Onboard suppliers in India from visiting cards",
+    "index_hero_subtitle": "AI OCR extracts key fields (GSTIN, PAN, email, phone, address). Save and export to Excel — built for MAHLE India workflows.",
+    "index_hero_button_start": "Get started",
+    "index_hero_button_learn": "Learn more",
+    "index_hero_subtext": "No install. Works in your browser.",
+    "index_demo_title": "Quick demo",
+    "index_demo_step1": "Sign up and choose your department",
+    "index_demo_step2": "Upload a visiting card photo",
+    "index_demo_step3": "Edit details and save",
+    "index_demo_step4": "Export all vendors to Excel",
+    "index_feature1_title": "Smart OCR",
+    "index_feature1_text": "Extracts name, phone, email, website and address from visiting cards.",
+    "index_feature2_title": "Excel export",
+    "index_feature2_text": "One-click export of all saved vendors to Excel.",
+    "index_feature3_title": "Department routing",
+    "index_feature3_text": "Organize data by department to streamline follow-ups."
+}

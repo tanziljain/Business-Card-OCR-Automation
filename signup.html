@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-translate="signup_page_title">Sign up · Vendor Intake</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="static/images/mahle_logo.jpg" alt="MAHLE Logo" height="30" class="d-inline-block align-top me-2"><span data-translate="app_title">MAHLE Vendor Portal</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" data-translate="nav_home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html" data-translate="nav_upload_card">Upload Card</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="vendors.html" data-translate="nav_all_vendors">All Vendors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analytics.html" data-translate="nav_analytics">Analytics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html" data-translate="nav_settings">Settings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="help.html" data-translate="nav_help">Help</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item me-2">
+              <button class="btn theme-toggle" id="themeToggle" type="button">
+                <i class="fas fa-moon"></i><span class="d-none d-sm-inline" data-translate="nav_dark" data-dark-text="Dark" data-light-text="Light">Dark</span>
+              </button>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user me-1"></i><span id="userName" data-translate="nav_my_account">My Account</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="account.html" data-translate="nav_profile">Profile</a></li>
+                <li><a class="dropdown-item" href="contact.html" data-translate="nav_contact_support">Contact Support</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" onclick="logout()" data-translate="nav_logout">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+              <div class="card-body p-4">
+                <h1 class="h4 mb-3" data-translate="signup_create_account_title">Create your account</h1>
+                <p class="text-secondary mb-4" data-translate="signup_prompt">Set up your login to access vendor onboarding.</p>
+                <form id="formSignup">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" data-translate="signup_fullname_label">Full name</label>
+                      <input type="text" id="signupName" class="form-control" data-translate-placeholder="signup_fullname_placeholder" placeholder="Your name" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" data-translate="signup_email_label">Company email</label>
+                      <input type="email" id="signupEmail" class="form-control" data-translate-placeholder="signup_email_placeholder" placeholder="name@company.com" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" data-translate="signup_password_label">Password</label>
+                      <input type="password" id="signupPassword" class="form-control" data-translate-placeholder="signup_password_placeholder" placeholder="Create a password" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" data-translate="signup_confirm_password_label">Confirm password</label>
+                      <input type="password" id="signupConfirm" class="form-control" data-translate-placeholder="signup_confirm_password_placeholder" placeholder="Confirm password" required />
+                    </div>
+                  </div>
+                  <div class="d-grid mt-4">
+                    <button class="btn btn-primary" type="submit" data-translate="signup_create_account_button">Create account</button>
+                  </div>
+                </form>
+                <div class="text-center mt-3 small">
+                  <span data-translate="signup_already_have_account">Already have an account?</span> <a href="login.html" data-translate="signup_signin_link">Sign in</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          </main>
+
+      <!-- Footer -->
+      <footer class="footer mt-auto py-3 bg-light">
+      <div class="container text-center">
+        <span class="text-muted" data-translate="footer_text">© 2024 MAHLE Company Branch - India. All rights reserved.</span>
+      </div>
+    </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { initNavbar, initSignup } from './static/js/app.js';
+      initNavbar();
+      initSignup();
+    </script>
+  </body>
+  </html>
+
+

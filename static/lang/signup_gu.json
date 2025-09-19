@@ -1,0 +1,22 @@
+{
+    "app_title": "માહલે વેન્ડર પોર્ટલ",
+    "signup_page_title": "સાઇન અપ કરો · વિક્રેતાનું સેવન",
+    "signup_create_account_title": "તમારું એકાઉન્ટ બનાવો",
+    "signup_prompt": "વિક્રેતા ઓનબોર્ડિંગને to ક્સેસ કરવા માટે તમારું લ login ગિન સેટ કરો.",
+    "signup_fullname_label": "પૂરું નામ",
+    "signup_fullname_placeholder": "તમારું નામ",
+    "signup_email_label": "કંપની ઇમેઇલ",
+    "signup_email_placeholder": "name@company.com",
+    "signup_password_label": "પાસશ",
+    "signup_password_placeholder": "પાસવર્ડ બનાવો",
+    "signup_password_rule_length": "ઓછામાં ઓછા 12 અક્ષરો",
+    "signup_password_rule_uppercase": "1 અપરકેસ (એ-ઝેડ)",
+    "signup_password_rule_lowercase": "1 લોઅરકેસ (એ-ઝેડ)",
+    "signup_password_rule_number": "1 નંબર (0-9)",
+    "signup_password_rule_symbol": "1 પ્રતીક (!@#$%^અને*)",
+    "signup_confirm_password_label": "પાસવર્ડ પુષ્ટિ કરો",
+    "signup_confirm_password_placeholder": "પાસવર્ડ પુષ્ટિ કરો",
+    "signup_create_account_button": "હિસાબ બનાવો",
+    "signup_already_have_account": "પહેલેથી જ એક એકાઉન્ટ છે?",
+    "signup_signin_link": "સાઇન -ઇન કરવું"
+}

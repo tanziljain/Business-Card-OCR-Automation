@@ -1,0 +1,16 @@
+{
+    "app_title": "MAHLE Vendor Portal",
+    "login_page_title": "Sign in · Vendor Intake",
+    "login_welcome_back": "Welcome back",
+    "login_prompt": "Sign in to continue to your department workspace.",
+    "login_email_label": "Email",
+    "login_email_placeholder": "name@company.com",
+    "login_password_label": "Password",
+    "login_password_placeholder": "Your password",
+    "login_password_hint": "Use the password rules set during signup.",
+    "login_remember_me": "Remember me",
+    "login_forgot_password": "Forgot password?",
+    "login_signin_button": "Sign in",
+    "login_new_here": "New here?",
+    "login_create_account": "Create an account"
+}
